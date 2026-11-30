@@ -2,6 +2,9 @@ package glowstone.model;
 
 import org.junit.jupiter.api.*;
 
+import java.io.FileInputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
@@ -451,5 +454,59 @@ class DBTest {
         DB.deleteGroupHasFromDB(group3Id, groupCategory1Id);
         DB.deleteGroupFromDB(group3Id);
         DB.deleteNoteGroupCategoryFromDB(groupCategory1Id);
+    }
+
+    @Test
+    void deletesUnusedNoteAndGroupCategories() throws SQLException {
+        int noteCategoryId = DB.insertNoteCategoryToDB("CATEGORY1", "#00ff00");
+        int groupCategoryId = DB.insertNoteGroupCategoryToDB("GROUPCATEGORY1", "#0000ff");
+
+        try {
+            assertTrue(noteCategoryId > 0);
+            assertTrue(groupCategoryId > 0);
+
+            DB.deleteUnusedNoteCategoryFromDB();
+            DB.deleteUnusedNoteGroupCategoryFromDB();
+
+            try (ResultSet rs = DB.readNoteCategory(noteCategoryId)) {
+                assertFalse(rs.next());
+            }
+            try (ResultSet rs = DB.readNoteGroupCategory(groupCategoryId)) {
+                assertFalse(rs.next());
+            }
+        } finally {
+            DB.deleteNoteCategoryFromDB(noteCategoryId);
+            DB.deleteNoteGroupCategoryFromDB(groupCategoryId);
+        }
+    }
+
+    @Test
+    void insertNoteWithThumbnailId() throws Exception {
+        Path image = Files.createTempFile("TESTTHUMBNAIL", ".bin");
+        Files.write(image, new byte[] {1, 2, 3});
+
+        int thumbnailId = 0;
+        int noteId = 0;
+
+        try {
+            try (FileInputStream input = new FileInputStream(image.toFile())) {
+            thumbnailId = DB.insertThumbnailToDB(input);
+            }
+            assertTrue(thumbnailId > 0);
+
+            noteId = DB.insertNoteToDB(
+             "TEST_CONTENT", "NOTE_WITH_THUMBNAIL", group2Id, "en", thumbnailId
+            );
+         assertTrue(noteId > 0);
+
+            try (ResultSet rs = DB.readFromDB("NOTE", noteId)) {
+                assertTrue(rs.next());
+                assertEquals(thumbnailId, rs.getInt("thumbnail_id"));
+            }
+        } finally {
+            if (noteId > 0) DB.deleteNoteFromDB(noteId);
+            if (thumbnailId > 0) DB.deleteThumbnailFromDB(thumbnailId);
+            Files.deleteIfExists(image);
+        }
     }
 }
