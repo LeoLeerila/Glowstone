@@ -22,3 +22,12 @@ New documents related to the project can be found in Reports folder.
 
 ### Future Plans:
 Create detailed technical documentation in the next sprint, and presentation.
+
+### Time Spent by Each Member
+
+| Team Member     | Assigned Tasks                   | Time Spent (hrs) | In-class tasks |
+|-----------------|----------------------------------|------------------|---------------|
+| Oleg Dukalskiy  | Heuristic evaluation document    | 6                | Submitted     |
+| Remi Maskulin   | Bug tracking                     | 7                | Submitted     |
+| Leo Leerilä     | Scrum master, UA testing document| 6                | Submitted     |
+| Eeli Mäkinen    | Heuristic evaluation document    | 6                | Submitted     |
