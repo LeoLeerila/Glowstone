@@ -1,4 +1,4 @@
-FROM mariadb:latest
+FROM debian:latest
 WORKDIR /glowstone
 COPY pom.xml .
 COPY . /glowstone
@@ -6,8 +6,8 @@ COPY GlowstoneV2test.sql /glowstone/
 COPY GlowstoneV2.sql .
 
 # download dependencies
-RUN apt-get update && apt-get install -y openjdk-21-jdk maven libx11-6 libxext6 libxrender1 libxtst6 libxi6 libgtk-3-0 mesa-utils wget unzip \
-    && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y openjdk-21-jdk maven libx11-6 libxext6 libxrender1 libxtst6 libxi6 libgtk-3-0 mesa-utils wget unzip fonts-jetbrains-mono fonts-jetbrains-mono-web texlive-fonts-extra \
+    && rm -rf /var/lib/apt/lists/* fc-cache -fv
 
 # JavaFX SDK (not bundled with the JDK)
 RUN mkdir -p /javafx-sdk \
