@@ -116,9 +116,10 @@
             </HBox>
          </center>
       </BorderPane>
-      <Pane fx:id="settings_overlay" maxHeight="500.0" maxWidth="800.0" pickOnBounds="true" prefHeight="200.0" prefWidth="200.0" styleClass="settingsOverlay" translateZ="1.0" StackPane.alignment="CENTER">
+      <AnchorPane fx:id="settings_containter" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="502.0" prefWidth="925.0" StackPane.alignment="CENTER">
          <children>
-            <VBox fx:id="settings_content" alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="800.0">
+            <Pane fx:id="settings_overlay" maxHeight="572.0" maxWidth="1135.0" pickOnBounds="true" prefHeight="502.0" prefWidth="934.0" styleClass="settingsOverlay" translateZ="1.0" />
+            <VBox fx:id="settings_content" alignment="TOP_CENTER" layoutX="1.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="502.0" prefWidth="934.0">
                <children>
                   <Label fx:id="lang_title" text="Language" textAlignment="CENTER">
                      <font>
@@ -147,7 +148,8 @@
                   <Label fx:id="colourScheme_title" text="Colour scheme">
                      <font>
                         <Font size="24.0" />
-                     </font></Label>
+                     </font>
+                  </Label>
                   <HBox fx:id="colourScheme_options" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="colourScheme_container">
                      <children>
                         <Button id="lightTheme_btn" fx:id="light_mode" mnemonicParsing="false" styleClass="themeButton" text="Light theme">
@@ -159,10 +161,12 @@
                         <Button id="pinkTheme_btn" fx:id="pink_mode" mnemonicParsing="false" styleClass="themeButton" text="Pink theme" />
                         <Button id="blueTheme_btn" fx:id="blue_mode" mnemonicParsing="false" styleClass="themeButton" text="Blue theme" />
                         <Button id="eyestrainTheme_btn" fx:id="eyestrain_mode" mnemonicParsing="false" styleClass="themeButton" text="Eyestrain" />
-                     </children></HBox>
+                     </children>
+                  </HBox>
                   <Button fx:id="exit_btn" mnemonicParsing="false" text="Exit and Save program" />
-               </children></VBox>
+               </children>
+            </VBox>
          </children>
-      </Pane>
+      </AnchorPane>
    </children>
 </StackPane>
