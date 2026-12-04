@@ -9,6 +9,8 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
 import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
+
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -86,7 +88,11 @@ public class AppControls {
     private Workspace currentActiveWorkspace;
 
     private boolean checkNote = false;
-
+    @FXML
+    public void handleCloseButtonAction() {
+        Stage stage = (Stage) exit_btn.getScene().getWindow();
+        stage.close();
+    }
     @FXML
     public void initialize() throws SQLException {
         tg = new ToggleGroup();
@@ -158,13 +164,13 @@ public class AppControls {
             }else{
                 if(checkNote){
                     loadFilteredNote(text, false);
-                }else {
+                } else {
                     loadFilteredCategories(text, false);
                 }
             }
 
         });
-
+        exit_btn.setOnAction(e -> handleCloseButtonAction());
         DB.startConnection("glowstone");
         loadWorkingArea();
     }
