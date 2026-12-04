@@ -30,6 +30,8 @@ public class AppControls {
     @FXML
     private BorderPane main_area;
     @FXML
+    private AnchorPane settings_containter;
+    @FXML
     private Pane settings_overlay;
     private ToggleGroup tg;
     @FXML
@@ -101,8 +103,12 @@ public class AppControls {
         radio_jp.setText("日本語");
         main_area.prefWidthProperty().bind(scene_stackpane.widthProperty());
         main_area.prefHeightProperty().bind(scene_stackpane.heightProperty());
+        settings_containter.setVisible(false);
         settings_overlay.setVisible(false);
-        settings_btn.setOnAction(event -> settings_overlay.setVisible(!settings_overlay.isVisible()));
+        settings_btn.setOnAction(event -> {
+            settings_containter.setVisible(!settings_containter.isVisible());
+            settings_overlay.setVisible(!settings_overlay.isVisible());
+        });
         settings_overlay.setOnMouseClicked(event -> {
             if (event.getTarget() == main_area){
                 System.out.println("AAUYGWEUA");
