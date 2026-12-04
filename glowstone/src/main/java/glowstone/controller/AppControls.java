@@ -355,7 +355,7 @@ public class AppControls {
         HBox container = new HBox(5);
         TextField nameField = new TextField(workspace.getName());
         Button confirm = new Button("✓");
-        Button cancel = new Button("X");
+        Button cancel = new Button("x");
         confirm.getStyleClass().add("editing_btns");
         cancel.getStyleClass().add("editing_btns");
         container.setFillHeight(true);
@@ -456,7 +456,7 @@ public class AppControls {
         pane.getChildren().add(categoryName);
         Button addNote = new Button("+");
         Button categoryEdit = new Button("✎");
-        Button categoryDelete = new Button(":(");
+        Button categoryDelete = new Button("x");
         categoryTitle.getChildren().addAll(pane, addNote, categoryEdit, categoryDelete);
 
         VBox tagContainer = new VBox();
@@ -538,7 +538,7 @@ public class AppControls {
         contentField.setWrapText(true);
 
         Button confirm = new Button("✓");
-        Button cancel = new Button("X");
+        Button cancel = new Button("x");
 
         confirm.setOnAction(event -> {
             note.setTitle(titleField.getText().trim());
@@ -584,7 +584,7 @@ public class AppControls {
         HBox.setHgrow(noteName, Priority.ALWAYS);
 
         Button editNote = new Button("✎");
-        Button deleteNote = new Button(langToggle.getString("deleteBtn"));
+        Button deleteNote = new Button("x");
         Button thumbnailButton = new Button("Image");
 
         VBox tagContainer = new VBox();
