@@ -126,9 +126,12 @@ ER Diagram
 Code coverage is done using Jacoco in combination with Junit and our goal is to maintain around 70-80% coverage.
 
 ### Jenkins pipeline description #TODO
-  Build
-  Test
-  Coverage
+1. Building the project.
+2. Run all tests.
+3. Generate Jacoco report.
+4. Run SonarQube analysis.
+5. Build docker image.
+6. Push docker image to docker hub.
 
 ### Link to sprint documentation
 [Sprint documentation](./Documents/Sprint%20documents/SPRINT%203/)
@@ -311,26 +314,26 @@ Test coverage access #TODO
 
 Explain the main directories #TODO
 
-/Glowstone project root folder
-  /DB contains glowstone and glowstone-test database schemas subfolders contain the MariaDB and adminer docker-compose file
-  /Documents
-    /Acceptance\ test\ plan contains the acceptance test plan
-    /diagrams contains Glowstone UML diagrams
-    /images contains images used in this readme
-    /Presentation contains presentation powerpoint files
-    /Reports contains UATesting and static code review reports
-    /Sprint\ documents contains sprint specific documentation
-  /glowstone
-    /src
-      /main
-        /java
-          /glowstone
-            /controller contains java classes used to #TODO
-            /main contains the main java class used to launch Glowstone
-            /model contains java classes used to construct note, category and tab objects and connect the database
-            /view contains java classes used to render the application window
-        /resources contains localization and styling files
-      /test contains unit tests
+*  [/Glowstone](.) project root folder
+  * [/DB](./DB) contains glowstone and glowstone-test database schemas subfolders contain the MariaDB and adminer docker-compose file
+  * [/Documents](./Documents)
+    * [/Acceptance\ test\ plan](./Documents/Acceptance%20test%20plan) contains the acceptance test plan
+    * [/diagrams](./Documents/diagrams) contains Glowstone UML diagrams
+    * [/images](./Documents/images) contains images used in this readme
+    * [/Presentation](./Documents/Presentation) contains presentation powerpoint files
+    * [/Reports](./Documents/Reports) contains UATesting and static code review reports
+    * [/Sprint](./Documents/Sprint%20documents)\ documents contains sprint specific documentation
+    * [/glowstone](./glowstone)
+      * [/src](./glowstone/src)
+        * [/main](./glowstone/src/main)
+          * [/java](./glowstone/src/main/java)
+            * [/glowstone](./glowstone/src/main/java/glowstone)
+                * [/controller](./glowstone/src/main/java/glowstone/controller) contains java classes used to #TODO
+                * [/main](./glowstone/src/main/java/glowstone/main) contains the main java class used to launch Glowstone
+                * [/model](./glowstone/src/main/java/glowstone/model) contains java classes used to construct note, category and tab objects and connect the database
+                * [/view](./glowstone/src/main/java/glowstone/view) contains java classes used to render the application window
+          * [/resources](./glowstone/src/main/resources) contains localization and styling files
+        * [/test](./glowstone/src/test) contains unit tests
 
 
 ## old
