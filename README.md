@@ -23,30 +23,39 @@ The main features of this program are note taking and assistance in organizing.
 
 ## Vision
 
-Vision statement #TODO
+### Vision statement
+Our vision is to create a reliable program that assists users of all kinds with organizing and
+keeping track of their workflow. The idea is to make the experience customizable so users can
+tailor it to their liking and to keep it easy to use so anyone can benefit from it.
 
-Main goals of the system #TODO
+### Main goals of the system
+- Delivering a fully functional note taking application​
 
-Key features #TODO
-  - 
+- Giving users control over their workspace​
 
-Definition of success (what makes the project complete) #TODO
+- Maintaining ease of use
+
+### Key features
+- Ways to separate and categorise notes​
+
+- Tags for organization and filtering​
+
+- Ability to add images​
+
+- Language and theme options​
+
+### Definition of success
+The project will be considered complete once the criteria above are fulfilled
 
 ## Project plan & Sprint structure
 
-Explain how the project was organized #TODO
+### Development methodology #TODO
+The project uses the agile development method with daily scrum meetings to discuss project requirements, recent and upcoming changes, scheduling and progress checks.
 
-Develpment methodology #TODO
-
-Sprint lenght #TODO
-
-Overview of all 8 sprints with goals #TODO
-
-We used the agile methodology.
+### Sprint lenght #TODO
+Sprints were generally 2 weeks long with the exceptions of sprint 4 and 8 which were only 1 week long.
 
 We used MVC architecture for the project structure.
-
-The project was split into 8 sprints with a length of 2 weeks, sprints 4 and 8 had a length of 1 week.
 
 #### Sprint 1-4
 The main goal for sprints 1-4 was to make a working application.
@@ -64,63 +73,77 @@ Functional and non-functional testing was performed.
 
 ## Sprint 1 Project Planning & Vision
 
-Describe foundational planning artifacts #TODO
+### Describe foundational planning artifacts
+Project plan and vision document created.
 
-Project plan summary #TODO
+### Project plan summary
+Project plan was created which defined project objectives, deliverables, timeline, resoure allocation, risk management, testing and quality assurance.
 
-Backlog creation #TODO
+### Backlog creation
+Trello board and user stories were created to keep tack of the project backlog.
 
-Vision validation #TODO
+### Risk and scope definition
+Risk and scope definitions are detailed in the project plan document which can be found through the link below.
 
-Risk and scope definition #TODO
+### Link to detailed planning documents
+[Initial planning documents](./Documents/initial%20planning%20documents/)
 
-Link to detailed planning documents #TODO
+### Link to sprint documentation
+[Sprint documentation](./Documents/Sprint%20documents/SPRINT%201/)
 
 ## Sprint 2 Requirements & Database
 
-Describe system requirements and data design #TODO
+### Describe system requirements and data design #TODO
 
-Functional requirements summary #TODO
+### Functional requirements summary #TODO
 
-Database implementation overview #TODO
-
-Unit testing strategy and tools #TODO
-
+### Database implementation overview
 The database used in Glowstone is MariaDB running in a docker container.
 The database stores all dynamic text and images created by the user in Glowstone.
 Glowstone automatically creates a new database in MariaDB if the database does not exist, if the database exists Glowstone will read all notes, categories and tabs from the database and display them to the user on startup.
+
+### Unit testing strategy and tools
+Unit testing is performed using Junit and implemented as the program develops to ensure it's functionality.
+
 
 Use Case Diagram
 ![Glowstone_DB_V2.png](./Documents/diagrams/GlowstoneUseCaseDiagram.pdf)
 ER Diagram
 ![Glowstone_DB_V2.png](./Documents/diagrams/Glowstone_DB_V2.png)
 
+### Link to sprint documentation
+[Sprint documentation](./Documents/Sprint%20documents/SPRINT%202/)
+
 ## Sprint 3 UI Implementation & CI
 
-Describe user interface and automation #TODO
+### Describe user interface and automation #TODO
 
-UI framework and design approach #TODO
+### UI framework and design approach #TODO
 
-Screens implemented #TODO
+### Screens implemented #TODO
 
-Code coverage goals and tools #TODO
+### Code coverage goals and tools
+Code coverage is done using Jacoco in combination with Junit and our goal is to maintain around 70-80% coverage.
 
-Jenkins pipeline description #TODO
+### Jenkins pipeline description #TODO
   Build
   Test
   Coverage
 
+### Link to sprint documentation
+[Sprint documentation](./Documents/Sprint%20documents/SPRINT%203/)
+
 ## Sprint 4 Docker Containerization
 
-Describe how the system was containerized #TODO
+### Describe how the system was containerized #TODO
 
-Purpose of Docker in the project #TODO
+### Purpose of Docker in the project #TODO
 
-Services containerized #TODO
+### Services containerized #TODO
 
-Dockerfile and compose overview #TODO
+### Dockerfile and compose overview #TODO
 
-How containers are used in development/testing #TODO
+### How containers are used in development/testing #TODO
 
 Glowstone can run as a standalone javaFX application but is designed to run in a docker container.
 Docker is used in the project for compatibility on different devices and ease of use.
@@ -128,56 +151,72 @@ MariaDB is required by Glowstone to operate correctly, a ![docker-compose](./doc
 A ![dockerfile](./glowstone/Dockerfile) is included in this repository to build a Docker image of Glowstone.
 A seperate ![docker-compose](./DB/mariadb/docker/docker-compose.yml) file is used for development and testing, this file includes adminer for manual database creation and modification.
 
+### Link to sprint documentation
+[Sprint documentation](./Documents/Sprint%20documents/SPRINT%204/)
+
 ## Sprint 5 UI Localization & Kubernetes
 
-Describe scalability and internationalization #TODO
+### Describe scalability and internationalization #TODO
 
-Supported UI languages #TODO
+### Supported UI languages
+- Finnish
+- English
+- Russian
+- Japanese 
 
-Localization approach #TODO
+### Localization approach #TODO
+
+### Link to sprint documentation
+[Sprint documentation](./Documents/Sprint%20documents/SPRINT%205/)
 
 ## Sprint 6 Database Localization
 
-Describe database-level localization #TODO
+### Describe database-level localization #TODO
 
-Language- or region-specific data handling #TODO
+### Language- or region-specific data handling #TODO
 
-Migration or schema changes #TODO
+### Migration or schema changes #TODO
 
-Validation approach #TODO
+### Validation approach #TODO
 
 MariaDB uses utf-8 by default and supports all frontend supported localizations.
 Glowstone stores only user generated text and images in the database.
 
+### Link to sprint documentation
+[Sprint documentation](./Documents/Sprint%20documents/SPRINT%206/)
+
 
 ## Sprint 7 Quality Assurance
 
-Explain how quality was ensured #TODO
-
-SonarQube usage and metrics #TODO
-
-Code quality goals #TODO
-
-Functional and non-functional Testing #TODO
-
+### Explain how quality was ensured
 Code quality was ensured with static code analysis using SonarQube.
-Code quality goals were to have security, reliability and maintainability problems at or above B grade in SonarQube.
 
-
+### SonarQube usage and metrics
 SonarQube Summary report
 ![Glowstone_SonarQube_Summary.png](./Documents/images/Glowstone_SonarQube_Summary.png)
 
+### Code quality goals
+Code quality goals were to have security, reliability and maintainability problems at or above B grade in SonarQube.
+
+### Functional and non-functional Testing
+User acceptance testing and heuristic evaluation were performed on the program by each member of the group individually and the findings were combined into master documents that can be found in [the reports folder](./Documents/Reports/).
+
+### Link to sprint documentation
+[Sprint documentation](./Documents/Sprint%20documents/SPRINT%207/)
+
+
+
 ## Sprint 8 Documentation & Finalization
 
-Explain how the project was finalized #TODO
-
-Technical documentation #TODO
-
-User documentation #TODO
-
-Final system architecture diagram #TODO
-
+### Explain how the project was finalized
 The project was finalized with fixing old UI bugs, creating and updating diagrams and updating documentation.
+
+### Technical documentation #TODO
+
+### User documentation #TODO
+
+### Final system architecture diagram #TODO
+
 
 
 Glowstone UML diagrams
