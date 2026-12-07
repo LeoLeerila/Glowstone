@@ -145,8 +145,11 @@ A seperate ![docker-compose](./DB/mariadb/docker/docker-compose.yml) file is use
 [Sprint documentation](./Documents/Sprint%20documents/SPRINT%204/)
 
 ## Sprint 5 UI Localization & Kubernetes
+Localization is implemented in the projects control classes, and database tracks the languages notes are created in.
 
-### Describe scalability and internationalization #TODO
+### Describe scalability and internationalization
+Scalability is easy as there only needs to be a new resource bundle made with the needed translations, 
+and a button to trigger the switch.
 
 ### Supported UI languages
 - Finnish
@@ -154,7 +157,9 @@ A seperate ![docker-compose](./DB/mariadb/docker/docker-compose.yml) file is use
 - Russian
 - Japanese 
 
-### Localization approach #TODO
+### Localization approach
+Static text in the UI use Locale and ResourceBundle packages to update the text real time, and while user creates notes
+they are saved into the database with the language option they have chosen.
 
 ### Link to sprint documentation
 [Sprint documentation](./Documents/Sprint%20documents/SPRINT%205/)
