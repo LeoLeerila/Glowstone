@@ -2,8 +2,6 @@
 
 ## Overview & Objectives
 
-Explain what the system is in 5-8 lines #TODO
-
 Users need somewhere to put their ideas and keep track of their ongoing projects without the
 hassle of using multiple different applications and tools for that. one application could solve the
 issue by being a flexible tool for notetaking, as well as keeping a track of tasks while also being
@@ -49,10 +47,10 @@ The project will be considered complete once the criteria above are fulfilled
 
 ## Project plan & Sprint structure
 
-### Development methodology #TODO
+### Development methodology
 The project uses the agile development method with daily scrum meetings to discuss project requirements, recent and upcoming changes, scheduling and progress checks.
 
-### Sprint lenght #TODO
+### Sprint lenght
 Sprints were generally 2 weeks long with the exceptions of sprint 4 and 8 which were only 1 week long.
 
 We used MVC architecture for the project structure.
@@ -64,7 +62,7 @@ After frontend and backend branches had their features implemented they were mer
 After frontend and backend were connected this branch was tested before merging to main.
 Frontend Localization with support for English, Finnish and Russian.
 
-#### Sprint 5-8 #TODO
+#### Sprint 5-8
 The main goal for sprints 5-8 was to add localization and documentation while refining the implemented project features further.
 Extend the frontend supported languages with Japanese.
 MariaDB uses utf8 encoding by default so any text in the supported languages entered by the user will be saved correctly.
@@ -93,9 +91,8 @@ Risk and scope definitions are detailed in the project plan document which can b
 
 ## Sprint 2 Requirements & Database
 
-### Describe system requirements and data design #TODO
-
-### Functional requirements summary #TODO
+### Functional requirements summary
+Glowstone is able to take notes and save them to the database.
 
 ### Database implementation overview
 The database used in Glowstone is MariaDB running in a docker container.
@@ -125,7 +122,7 @@ ER Diagram
 ### Code coverage goals and tools
 Code coverage is done using Jacoco in combination with Junit and our goal is to maintain around 70-80% coverage.
 
-### Jenkins pipeline description #TODO
+### Jenkins pipeline description
 1. Building the project.
 2. Run all tests.
 3. Generate Jacoco report.
@@ -137,16 +134,6 @@ Code coverage is done using Jacoco in combination with Junit and our goal is to 
 [Sprint documentation](./Documents/Sprint%20documents/SPRINT%203/)
 
 ## Sprint 4 Docker Containerization
-
-### Describe how the system was containerized #TODO
-
-### Purpose of Docker in the project #TODO
-
-### Services containerized #TODO
-
-### Dockerfile and compose overview #TODO
-
-### How containers are used in development/testing #TODO
 
 Glowstone can run as a standalone javaFX application but is designed to run in a docker container.
 Docker is used in the project for compatibility on different devices and ease of use.
@@ -173,14 +160,6 @@ A seperate ![docker-compose](./DB/mariadb/docker/docker-compose.yml) file is use
 [Sprint documentation](./Documents/Sprint%20documents/SPRINT%205/)
 
 ## Sprint 6 Database Localization
-
-### Describe database-level localization #TODO
-
-### Language- or region-specific data handling #TODO
-
-### Migration or schema changes #TODO
-
-### Validation approach #TODO
 
 MariaDB uses utf-8 by default and supports all frontend supported localizations.
 Glowstone stores only user generated text and images in the database.
@@ -214,14 +193,6 @@ User acceptance testing and heuristic evaluation were performed on the program b
 ### Explain how the project was finalized
 The project was finalized with fixing old UI bugs, creating and updating diagrams and updating documentation.
 
-### Technical documentation #TODO
-
-### User documentation #TODO
-
-### Final system architecture diagram #TODO
-
-
-
 Glowstone UML diagrams
 ![Class Diagram](./Documents/diagrams/GlowstoneClassDiagram.pdf)
 ![Deployment Diagram](./Documents/diagrams/GlowstoneDeploymentDiagram.pdf)
@@ -229,8 +200,6 @@ Glowstone UML diagrams
 ![Sequence Diagram](./Documents/diagrams/GlowstoneSequenceDiagram.pdf)
 
 ## How to Run the Project
-
-This section must be practical and reproducible #TODO
 
 requirements:
  - docker
@@ -304,15 +273,50 @@ Run
 
 ## Testing instructions
 
-Explain how testing can be executed #TODO
+requirements:
+ - git
+ - Java 17
+ - Maven
+ - Docker
 
-How to run unit tests #TODO
+##### To run Glowstone unit tests first clone the Glowstone repository.
 
-Test coverage access #TODO
+run
+`git clone https://github.com/LeoLeerila/Glowstone`
+
+##### Start the MariaDB and adminer containers from ![docker-compose.yml](./DB/mariadb/docker/docker-compose.yml) file.
+
+Open a terminal in the same folder as the docker-compose.yml file
+
+Start the containers with `docker compose up -d`
+
+##### Import the ![GlowstoneV2test.sql](./DB/GlowstoneV2test.sql) file in adminer
+
+Open ![localhost:8000](http://localhost:8000/)
+Login with
+ - username root
+ - password example
+
+Select Import
+Upload ![GlowstoneV2test.sql](./DB/GlowstoneV2test.sql) with the file upload option.
+Select Execute to run the GlowstoneV2test.sql file in MariaDB
+
+##### Navigate to the glowstone directory.
+
+Open a terminal in the same folder as the pom.xml file in the Glowstone/glowstone directory
+
+##### Run the Unit tests
+
+run
+`mvn clean test`
+
+##### View unit test results
+
+Open the new directory called target
+Navigate to site/jacoco/
+Open index.html
 
 ## Repository Structure
-
-Explain the main directories #TODO
 
 *  [/Glowstone](.) project root folder
   * [/DB](./DB) contains glowstone and glowstone-test database schemas subfolders contain the MariaDB and adminer docker-compose file
@@ -328,7 +332,7 @@ Explain the main directories #TODO
         * [/main](./glowstone/src/main)
           * [/java](./glowstone/src/main/java)
             * [/glowstone](./glowstone/src/main/java/glowstone)
-                * [/controller](./glowstone/src/main/java/glowstone/controller) contains java classes used to #TODO
+                * [/controller](./glowstone/src/main/java/glowstone/controller) contains java classes used to create, update and delete notes in the GUI and save the notes to the database
                 * [/main](./glowstone/src/main/java/glowstone/main) contains the main java class used to launch Glowstone
                 * [/model](./glowstone/src/main/java/glowstone/model) contains java classes used to construct note, category and tab objects and connect the database
                 * [/view](./glowstone/src/main/java/glowstone/view) contains java classes used to render the application window
