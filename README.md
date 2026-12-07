@@ -113,11 +113,12 @@ ER Diagram
 
 ## Sprint 3 UI Implementation & CI
 
-### Describe user interface and automation #TODO
+### UI framework and design approach
+UI frame prioritizes giving as much space for notes as possible. header contains actions you can do in the program
+while the left sidebar contains navigation between user created workspaces.
 
-### UI framework and design approach #TODO
-
-### Screens implemented #TODO
+### Screens implemented
+Main view of the working area, and a settings popup.
 
 ### Code coverage goals and tools
 Code coverage is done using Jacoco in combination with Junit and our goal is to maintain around 70-80% coverage.
