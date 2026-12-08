@@ -229,12 +229,6 @@ services:
       MARIADB_ROOT_PASSWORD: example
     ports:
       - 3306:3306
-
-  adminer:
-    image: adminer
-    restart: unless-stopped
-    ports:
-      - 8000:8080
 ```
 
 Open a terminal in the same folder as the docker-compose.yml file
